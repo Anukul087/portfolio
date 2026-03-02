@@ -1,0 +1,125 @@
+/* HERO SECTION */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 100px 10% 60px 10%;   /* prevents navbar overlap */
+  min-height: 100vh;
+
+  box-sizing: border-box;
+
+  animation: fadeIn 1s ease;   /* smooth entrance animation */
+}
+
+
+/* LEFT SIDE */
+.hero-left {
+  flex: 1;
+}
+
+
+/* RIGHT SIDE (SVG container) */
+.hero-right {
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+
+
+/* SVG IMAGE */
+.hero-image {
+  width: 400px;
+  max-width: 100%;
+  height: auto;
+
+  display: block;
+
+  transform: translateZ(0);   /* improves performance */
+  backface-visibility: hidden;
+}
+
+
+/* TITLE */
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+}
+
+
+/* SUBTITLE */
+.hero-subtitle {
+  font-size: 18px;
+  color: #555;
+
+  margin-top: 10px;
+  max-width: 600px;
+}
+
+
+/* ICON CONTAINER */
+.hero-icons {
+  margin-top: 40px;
+
+  display: flex;
+  gap: 30px;
+}
+
+
+/* ICON BASE STYLE */
+.icon {
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+  color: white;
+
+  text-decoration: none;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* ICON COLORS */
+.github {
+  background-color: #333;
+}
+
+.linkedin {
+  background-color: #0077b5;
+}
+
+.email {
+  background-color: #ea4335;
+}
+
+
+/* ICON HOVER EFFECT */
+.icon:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+
+/* FADE-IN ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

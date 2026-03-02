@@ -1,0 +1,831 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen;
+  background-color: #ffffff;   /* changed to white */
+  color: #000000;              /* changed to black */
+  overflow-x: hidden;
+}
+
+/* Wave Animation */
+.wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave-animation 3s ease-in-out infinite;
+}
+
+@keyframes wave-animation {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(14deg); }
+  20%  { transform: rotate(-8deg); }
+  30%  { transform: rotate(14deg); }
+  40%  { transform: rotate(-4deg); }
+  50%  { transform: rotate(10deg); }
+  60%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* =========================
+   SECTION SPACING SYSTEM
+========================= */
+section {
+  padding: 100px 10%;
+  animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   LOADER
+========================= */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: #ffffff; /* changed to white */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loader-logo {
+  width: clamp(150px, 22vw, 280px);
+  opacity: 0.95;
+}
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.hero-left h1 {
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: #000000;   /* changed to black */
+}
+
+.hero-left p {
+  margin-top: 20px;
+  color: #000000;   /* changed to black */
+
+  font-size: 1.2rem;
+  line-height: 1.7;
+
+  max-width: 600px;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-right img {
+  max-width: 450px;
+  width: 100%;
+}
+
+
+/* =========================
+   HERO SOCIAL ICONS
+========================= */
+.social-icons {
+  margin-top: 30px;
+  display: flex;
+  gap: 25px;
+}
+
+/* Base circle style */
+.social-icons a {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Brand colors */
+.social-icons a:nth-child(1) {
+  background: #24292e; /* GitHub */
+}
+
+.social-icons a:nth-child(2) {
+  background: #0077b5; /* LinkedIn */
+}
+
+.social-icons a:nth-child(3) {
+  background: #ea4335; /* Email */
+}
+
+/* Hover effect */
+.social-icons a:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+
+/* =========================
+   HERO BUTTONS
+========================= */
+.hero-buttons {
+  margin-top: 40px;
+  display: flex;
+  gap: 20px;
+}
+
+.primary-btn,
+.secondary-btn {
+  background-color: #ffffff;  /* changed to white */
+  color: #000000;             /* changed to black */
+
+  border: 1px solid #000000;  /* added visible border since bg is white */
+
+  padding: 14px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   WHAT I DO SECTION
+========================= */
+
+.whatido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+  padding: 100px 8%;
+  flex-wrap: wrap;
+  background: #ffffff; /* ensure white background */
+}
+
+/* LEFT SIDE (SVG) */
+
+.whatido-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.whatido-left img {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+}
+
+/* RIGHT SIDE */
+
+.whatido-right {
+  flex: 1;
+}
+
+/* =========================
+   TITLE + SUBTITLE
+========================= */
+
+.whatido-title {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #000000; /* black */
+}
+
+.whatido-subtitle {
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #000000; /* changed from #666 to black */
+  margin-bottom: 30px;
+}
+
+/* =========================
+   TECH GRID
+========================= */
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 25px;
+  margin-top: 25px;
+  margin-bottom: 30px;
+}
+
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-size: 32px;
+  color: #000000; /* changed from #555 */
+
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.tech-item span {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #000000; /* changed from #777 */
+}
+
+.tech-item:hover {
+  transform: translateY(-5px) scale(1.1);
+  color: #000000; /* removed purple hover */
+}
+
+/* =========================
+   WHATIDO LIST
+========================= */
+
+.whatido-list {
+  margin-top: 20px;
+  line-height: 2;
+  padding-left: 0;
+}
+
+.whatido-list li {
+  list-style: none;
+  font-size: 15px;
+  color: #000000; /* changed from #333 */
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+  .whatido {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .whatido-left img {
+    max-width: 350px;
+  }
+}
+
+/* =========================
+   PROFICIENCY SECTION
+========================= */
+
+.proficiency {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff; /* ensure white background */
+}
+
+.proficiency-left {
+  flex: 1;
+}
+
+.prof-title {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #000000; /* black */
+}
+
+.skill {
+  margin-bottom: 35px;
+}
+
+.skill p {
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #000000; /* black */
+}
+
+.bar {
+  width: 90%;
+  height: 12px;
+  background: #e0e0e0; /* light neutral gray */
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  background: #000000; /* changed from purple gradient to black */
+  border-radius: 20px;
+  transition: width 1.5s ease;
+}
+
+.proficiency-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.proficiency-right img {
+  width: 450px;
+  max-width: 100%;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .proficiency {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .proficiency-right {
+    margin-top: 40px;
+  }
+
+  .bar {
+    width: 100%;
+  }
+}
+
+/* =========================
+   EDUCATION SECTION
+========================= */
+
+.education {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 100px 10%;
+  background: #ffffff; /* ensure white background */
+}
+
+
+/* LEFT SVG */
+.education-left {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.education-left img {
+  width: 320px;          
+  max-width: 100%;
+  opacity: 0.95;         
+}
+
+
+/* RIGHT SIDE */
+.education-right {
+  flex: 1.5;
+  margin-left: 60px;
+}
+
+
+/* TITLE */
+.edu-title {
+  font-size: 42px;
+  margin-bottom: 40px;
+  color: #000000; /* black */
+}
+
+
+/* EACH ITEM */
+.edu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+
+/* LOGO */
+.edu-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+
+/* TEXT CONTENT */
+.edu-content h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000000; /* black */
+}
+
+.edu-degree {
+  font-size: 17px;
+  margin-top: 3px;
+  color: #000000; /* black */
+}
+
+.edu-date {
+  color: #000000; /* changed from #777 */
+  margin: 5px 0;
+}
+
+.edu-content p {
+  margin: 3px 0;
+  color: #000000; /* black */
+}
+
+.edu-content ul {
+  margin-top: 8px;
+  padding-left: 18px;
+}
+
+.edu-content li {
+  color: #000000; /* changed from #555 */
+}
+
+
+/* DIVIDER LINE */
+.education hr {
+  border: none;
+  border-top: 1px solid #cccccc; /* soft neutral divider */
+  margin: 30px 0;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+  .education {
+    flex-direction: column;
+  }
+
+  .education-right {
+    margin-left: 0;
+    margin-top: 40px;
+  }
+
+}
+/* =========================
+   EXPERIENCE SECTION
+========================= */
+
+.experience {
+  padding: 120px 10%;
+  background: #ffffff; /* changed from #f7f7f7 to white */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.experience-title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 70px;
+  text-align: center;
+  letter-spacing: -1px;
+  color: #000000; /* black */
+}
+
+/* CARD */
+
+.exp-card {
+  max-width: 950px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.05);
+}
+
+/* HEADER STRIP */
+
+.exp-header {
+  background: #000000; /* removed red gradient → solid black */
+  padding: 45px 20px;
+  text-align: center;
+  color: #ffffff; /* white text on black strip */
+}
+
+.exp-header h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* LOGO OVERLAP */
+
+.exp-logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: -55px;
+}
+
+.exp-logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* CONTENT */
+
+.exp-content {
+  padding: 50px 60px 60px 60px;
+  text-align: center;
+}
+
+.exp-role {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #000000; /* black */
+}
+
+.exp-date {
+  color: #000000; /* changed from #777 */
+  margin-bottom: 30px;
+}
+
+.exp-list {
+  text-align: left;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #000000; /* changed from #444 */
+}
+
+.exp-list li {
+  margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .exp-content {
+    padding: 30px;
+  }
+}
+/* =========================
+   PROJECTS SECTION
+========================= */
+
+.projects {
+  padding: 120px 10%;
+  background: #ffffff; /* changed from #f7f7f7 to white */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* HEADER */
+
+.projects-header {
+  text-align: center;
+  margin-bottom: 70px;
+  max-width: 800px;
+}
+
+.projects-title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+  color: #000000; /* black */
+}
+
+.projects-subtitle {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #000000; /* changed from #777 */
+}
+
+/* GRID BELOW TITLE */
+
+.projects-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* CARD */
+
+.project-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+
+/* IMAGE */
+
+.project-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.05);
+}
+
+/* CONTENT */
+
+.project-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 20px 20px 10px 20px;
+  color: #000000; /* black */
+}
+
+.project-card p {
+  font-size: 15px;
+  color: #000000; /* changed from #555 */
+  line-height: 1.6;
+  margin: 0 20px 20px 20px;
+}
+
+.project-btn {
+  margin: 0 20px 25px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #000000; /* black */
+  transition: opacity 0.3s ease;
+}
+
+.project-btn:hover {
+  opacity: 0.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+  .projects-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact {
+  padding: 140px 10%;
+  background: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+
+  flex-wrap: wrap;
+}
+
+/* LEFT */
+
+.contact-left {
+  flex: 1;
+  max-width: 550px;
+}
+
+.contact-title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+  color: #000000; /* black */
+}
+
+.contact-subtitle {
+  color: #000000; /* changed from #666 */
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+/* EMAIL */
+
+.contact-email {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #000000; /* black */
+  margin-bottom: 30px;
+  transition: opacity 0.3s ease;
+}
+
+.contact-email:hover {
+  opacity: 0.6;
+}
+
+/* ICONS */
+
+.icons {
+  display: flex;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.icons a {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Brand colors */
+.icons a:nth-child(1) {
+  background: #24292e;
+}
+
+.icons a:nth-child(2) {
+  background: #0077b5;
+}
+
+.icons a:nth-child(3) {
+  background: #ea4335;
+}
+
+/* Hover */
+.icons a:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+/* RIGHT */
+
+.contact-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-right img {
+  max-width: 420px;
+  width: 100%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .contact {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .icons {
+    justify-content: center;
+  }
+}
